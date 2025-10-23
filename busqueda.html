@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Búsqueda General de Registros</title>
+
+<!-- Fuente y SweetAlert -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f6f9fc;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    background: linear-gradient(90deg, #0078ff, #00c6ff);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  /* ====== Botón regresar ====== */
+  /* ====== BOTÓN REGRESAR AL MENÚ ====== */
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #0078ff, #00c6ff);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 120, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.volver:hover {
+  background: linear-gradient(90deg, #005fcc, #0096ff);
+  box-shadow: 0 6px 14px rgba(0, 120, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* 🔹 Ícono con animación suave */
+.volver .icono {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.volver:hover .icono {
+  transform: translateX(-5px);
+}
+
+/* 💡 Efecto de brillo cuando pasas el mouse */
+.volver:hover {
+  filter: brightness(1.1);
+}
+
+
+  .buscador {
+    text-align: center;
+    margin: 25px 0;
+  }
+
+  .buscador input {
+    width: 70%;
+    max-width: 400px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  .buscador input:focus {
+    border-color: #0078ff;
+    outline: none;
+    box-shadow: 0 0 6px rgba(0,120,255,0.4);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  th {
+    background: #0078ff;
+    color: white;
+    text-transform: uppercase;
+  }
+
+  tr:hover {
+    background: #f1f9ff;
+  }
+
+  .btn-eliminar {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-eliminar:hover {
+    background: #e03e3e;
+  }
+
+  @media (max-width: 600px) {
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+    tr { 
+      margin-bottom: 10px; 
+      border: 1px solid #ddd; 
+      border-radius: 10px; 
+      background: white;
+    }
+    td {
+      text-align: right;
+      padding-left: 50%;
+      position: relative;
+    }
+    td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    th { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🔍 Búsqueda General de Registros</h1>
+
+<!-- 🔙 Botón Regresar -->
+<div style="text-align:center;">
+  <a href="index01.html" class="volver">
+    <span class="icono">⬅</span> Regresar al Menú
+  </a>
+</div>
+
+
+<!-- 🔎 Buscador -->
+<div class="buscador">
+  <input type="text" id="inputBusqueda" placeholder="Buscar por día, chacra, patrón, trabajo u observación...">
+</div>
+
+<!-- 📋 Tabla -->
+<table id="tablaBusqueda">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Formulario</th>
+      <th>Día</th>
+      <th>Horario</th>
+      <th>Chacra</th>
+      <th>Patrón</th>
+      <th>Trabajo</th>
+      <th>Precio</th>
+      <th>Observaciones</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+// ===========================================
+// CARGAR TODOS LOS REGISTROS DE LOS FORMULARIOS
+// ===========================================
+const totalFormularios = 10;
+let todosLosRegistros = [];
+
+function cargarRegistros() {
+  todosLosRegistros = [];
+  for (let i = 1; i <= totalFormularios; i++) {
+    const datos = JSON.parse(localStorage.getItem(`registros${i}`)) || [];
+    datos.forEach((r, index) => {
+      todosLosRegistros.push({
+        form: i,
+        index,
+        dia: r.dia || '',
+        horario: r.horario || '',
+        chacra: r.chacra || '',
+        patron: r.patron || '',
+        trabajo: r.trabajo || '',
+        precio: r.precio || 0,
+        observaciones: r.observaciones || ''
+      });
+    });
+  }
+}
+
+// ===========================================
+// MOSTRAR RESULTADOS EN TABLA
+// ===========================================
+function mostrarResultados(filtrados) {
+  const tbody = document.querySelector("#tablaBusqueda tbody");
+  tbody.innerHTML = "";
+
+  if (filtrados.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="10">No se encontraron resultados.</td></tr>`;
+    return;
+  }
+
+  filtrados.forEach((r, i) => {
+    const fila = `
+      <tr>
+        <td>${i + 1}</td>
+        <td data-label="Formulario">${r.form}</td>
+        <td data-label="Día">${r.dia}</td>
+        <td data-label="Horario">${r.horario}</td>
+        <td data-label="Chacra">${r.chacra}</td>
+        <td data-label="Patrón">${r.patron}</td>
+        <td data-label="Trabajo">${r.trabajo}</td>
+        <td data-label="Precio">S/. ${parseFloat(r.precio || 0).toFixed(2)}</td>
+        <td data-label="Observaciones">${r.observaciones}</td>
+        <td><button class="btn-eliminar" onclick="eliminarRegistro(${r.form}, ${r.index})">Eliminar</button></td>
+      </tr>`;
+    tbody.insertAdjacentHTML("beforeend", fila);
+  });
+}
+
+// ===========================================
+// ELIMINAR REGISTRO DEL LOCALSTORAGE
+// ===========================================
+function eliminarRegistro(numFormulario, indice) {
+  Swal.fire({
+    title: "¿Eliminar este registro?",
+    text: `Formulario ${numFormulario}`,
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#d33",
+    cancelButtonColor: "#3085d6",
+    confirmButtonText: "Sí, eliminar",
+    cancelButtonText: "Cancelar"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let registros = JSON.parse(localStorage.getItem(`registros${numFormulario}`)) || [];
+      registros.splice(indice, 1);
+      localStorage.setItem(`registros${numFormulario}`, JSON.stringify(registros));
+      cargarRegistros();
+      mostrarResultados(todosLosRegistros);
+      Swal.fire("Eliminado", "El registro fue eliminado correctamente", "success");
+    }
+  });
+}
+
+// ===========================================
+// FILTRO DE BÚSQUEDA
+// ===========================================
+document.getElementById("inputBusqueda").addEventListener("input", (e) => {
+  const texto = e.target.value.toLowerCase();
+  const filtrados = todosLosRegistros.filter(r =>
+    r.dia.toLowerCase().includes(texto) ||
+    r.horario.toLowerCase().includes(texto) ||
+    r.chacra.toLowerCase().includes(texto) ||
+    r.patron.toLowerCase().includes(texto) ||
+    r.trabajo.toLowerCase().includes(texto) ||
+    r.observaciones.toLowerCase().includes(texto)
+  );
+  mostrarResultados(filtrados);
+});
+
+// Cargar y mostrar al iniciar
+cargarRegistros();
+mostrarResultados(todosLosRegistros);
+</script>
+</body>
+</html>

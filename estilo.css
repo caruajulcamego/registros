@@ -1,0 +1,142 @@
+body {
+    font-family: Arial, sans-serif;  /* Fuente moderna, fácil de leer */
+    background: linear-gradient(to right, #ffff99, #ccffcc, #99ccff); /* Degradado de fondo: amarillo, verde claro, azul */
+    color: #003366;                  /* Color de texto: azul oscuro para buena legibilidad */
+    margin: 0;                       /* Elimina el margen por defecto del navegador */
+    padding: 0;                      /* Elimina espacio interno por defecto */
+    min-height: 100vh;              /* Asegura que el cuerpo ocupe al menos el 100% del alto visible */
+    display: flex;                  /* Activa el modo flexbox para alinear elementos hijos */
+    flex-direction: column;         /* Ordena los hijos en columna (de arriba hacia abajo) */
+    align-items: center;            /* Centra horizontalmente el contenido hijo */
+    padding: 20px;                  /* Espaciado interno alrededor del contenido */
+}
+/*h4*/
+h4 {
+    font-size: 22px;                /* Tamaño de letra mediano */
+    font-weight: bold;             /* Letra en negrita */
+    margin-bottom: 20px;           /* Espacio inferior */
+    text-align: center;            /* Centra el texto */
+    color: #003366;                /* Mismo azul oscuro que el texto general */
+}
+/*select imput [type="text"],imput[type="number"]*/
+select, input[type="text"], input[type="number"] {
+    width: 100%;                   /* Ocupa todo el ancho disponible */
+    max-width: 400px;              /* No excede los 400px */
+    padding: 10px;                 /* Espaciado interno */
+    margin: 8px 0;                 /* Margen superior e inferior de 8px */
+    border: 1px solid #ccc;       /* Borde gris claro */
+    border-radius: 8px;           /* Bordes redondeados */
+    font-size: 16px;              /* Tamaño de texto mediano */
+    box-sizing: border-box;       /* Incluye padding y borde dentro del ancho total */
+    background-color: #fff;       /* Fondo blanco */
+}
+
+/*buton*/
+button {
+    background-color: #004488;    /* Azul oscuro para el fondo */
+    color: white;                 /* Texto blanco */
+    border: none;                 /* Sin borde */
+    padding: 10px 16px;           /* Espacio interno */
+    margin: 8px 5px;              /* Margen exterior */
+    border-radius: 8px;           /* Bordes redondeados */
+    cursor: pointer;              /* Cambia el cursor a "mano" al pasar */
+    font-size: 16px;              /* Tamaño de texto estándar */
+    transition: background 0.3s ease; /* Suaviza el cambio de fondo al pasar el cursor */
+    display: inline-flex;         /* Flex para alinear iconos y texto */
+    align-items: center;          /* Centra verticalmente */
+    gap: 6px;                     /* Espacio entre icono y texto */
+}
+/*buton hover*/
+button:hover {
+    background-color: #0066cc;    /* Azul más claro al pasar el cursor */
+}
+
+
+/*table*/
+table {
+    width: 100%;                  /* Ocupa todo el ancho disponible */
+    max-width: 1000px;            /* No excede 1000px */
+    border-collapse: collapse;    /* Fusiona los bordes de celdas */
+    margin-top: 20px;             /* Espacio arriba de la tabla */
+    background-color: white;      /* Fondo blanco */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Sombra alrededor de la tabla */
+    border-radius: 8px;           /* Bordes redondeados */
+    overflow: hidden;             /* Oculta desbordes de contenido */
+}
+
+/*thead*/
+thead {
+    background-color: #004488;    /* Azul oscuro para encabezado */
+    color: white;                 /* Texto blanco */
+}
+
+
+/*th,td*/
+th, td {
+    padding: 10px;                /* Espaciado interno */
+    text-align: center;           /* Centrado horizontal del contenido */
+    border-bottom: 1px solid #ccc; /* Línea divisoria inferior */
+}
+
+/*th firset -child,td-firset-child*/
+th:first-child,
+td:first-child {
+    width: 40px;                  /* Ancho fijo para primera columna (checkbox, por ejemplo) */
+}
+
+/*total semanal*/
+#totalSemanal {
+    margin-top: 20px;             /* Separación superior */
+    font-size: 18px;              /* Texto grande */
+    font-weight: bold;           /* Negrita */
+    color: #003366;              /* Azul oscuro */
+}
+/*estilos responsibles para mobiles */
+@media (max-width: 768px) {
+    select, input[type="text"], input[type="number"] {
+        font-size: 14px;          /* Tamaño de texto más pequeño para móviles */
+        padding: 8px;             /* Menos espacio interno */
+    }
+
+    button {
+        font-size: 14px;
+        padding: 8px 12px;
+        margin: 5px 3px;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;           /* Cada celda se muestra como bloque */
+    }
+
+    thead {
+        display: none;            /* Oculta la cabecera de la tabla */
+    }
+
+    td {
+        position: relative;
+        padding-left: 50%;        /* Crea espacio para los textos tipo etiqueta */
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    td::before {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 45%;
+        white-space: nowrap;
+        font-weight: bold;
+        color: #666;
+    }
+
+    /* Etiquetas para cada celda en móviles */
+    td:nth-child(2)::before { content: "N°"; }
+    td:nth-child(3)::before { content: "Día"; }
+    td:nth-child(4)::before { content: "Horario"; }
+    td:nth-child(5)::before { content: "Chacra"; }
+    td:nth-child(6)::before { content: "Patrón"; }
+    td:nth-child(7)::before { content: "Trabajo"; }
+    td:nth-child(8)::before { content: "Precio"; }
+    td:nth-child(9)::before { content: "Total"; }
+}
+

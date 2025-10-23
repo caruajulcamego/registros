@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Regristos </title>
+
+  <!-- Fuente e iconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- imagen donde aparece al cargar navegador -->
+  
+    <link rel="icon" href="img/micro especial.JPG" type="image/png">
+
+  <!-- Estilos separados -->
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    
+
+/* Body */
+body {
+  margin: 0; /* elimina margen del body */
+  font-family: var(--font); /* aplica la fuente global */
+  background: linear-gradient(90deg, var(--bg) 0%, #ffa800 100%); /* fondo degradado */
+  color: #222; /* color de texto principal */
+  -webkit-font-smoothing: antialiased; /* suaviza la fuente en webkit */
+  -moz-osx-font-smoothing: grayscale; /* suaviza la fuente en firefox */
+}
+
+/* Contenedor principal */
+.wrap {
+  width: 1100px; /* ancho máximo recomendado */
+  max-width: 96%; /* ancho responsivo */
+  margin: 20px auto 80px; /* centrado vertical y horizontal */
+  background: #fff; /* fondo blanco del contenedor */
+  border-radius: 8px; /* esquinas redondeadas */
+  box-shadow: 0 6px 18px rgba(0,0,0,.12); /* sombra suave */
+  overflow: hidden; /* recorta elementos desbordantes */
+  padding-bottom: 30px; /* espacio interior inferior */
+}
+
+/* Topbar */
+.topbar {
+  background: #ADD8E6; /* fondo oscuro */
+  color: #fff; /* texto blanco */
+  display: flex; /* layout horizontal */
+  justify-content: space-between; /* espacio entre items */
+  align-items: center; /* centra verticalmente */
+  padding: 8px 18px; /* padding interno */
+}
+
+/* Fecha */
+.fecha {
+  background: #800000; /* fondo amarillo */
+  color: fff; /* texto oscuro */
+  padding: 6px 10px; /* padding pequeño */
+  font-weight: 700; /* negrita */
+  border-radius: 6px; /* radio pequeño */
+  font-size: 12px; /* tamaño de fuente */
+}
+
+/* Reloj caja */
+.reloj-box {
+  display: flex; /* flex para reloj y texto */
+  align-items: center; /* centrar vertical */
+  gap: 12px; /* separación entre elementos */
+}
+
+/* Tarjeta del reloj */
+.reloj-card {
+  background: crimson; /* fondo claro */
+  padding: 8px; /* padding interno */
+  border-radius: 8px; /* esquinas redondeadas */
+  display: flex; /* layout horizontal */
+  gap: 10px; /* separación entre canvas y texto */
+  align-items: center; /* centra vertical */
+  box-shadow: 0 3px 8px rgba(0,0,0,.08); /* sombra sutil */
+
+}
+
+/* Canvas del reloj (tamaño fijo) */
+#clock {
+  width: 85px; /* ancho del canvas */
+  height: 85px; /* alto del canvas */
+  border-radius: 50%; /* círculo */
+  background: linear-gradient(180deg,#fff,#eee); /* fondo sutil */
+  border: 5px solid #2b3b4a; /* borde oscuro */
+  display: block; /* display block */
+}
+
+/* Texto digital del reloj */
+.clock-label {
+  font-size: 20px; /* tamaño pequeño */
+  color: yellow; /* color del texto */
+  font-weight: 600; /* semi-negrita */
+}
+
+/* Subtexto reloj */
+.clock-sub {
+  font-size: 15px; /* tamaño pequeño */
+  color: white; /* color gris */
+  font-weight: 600; /* semi-negrita */
+}
+
+
+/* Hero / slider */
+.hero {
+  grid-column: 1 / span 3; /* ocupa las 3 columnas */
+  border-radius: 12px; /* radio */
+  overflow: hidden; /* recorta overflow */
+  display: flex; /* layout horizontal para overlay botones */
+  gap: 12px; /* separación */
+  align-items: center; /* centra vertical */
+  padding: 12px; /* padding */
+  position: relative; /* para botones absolute */
+}
+
+/* Contenedor de slides */
+.hero .slides {
+  flex: 1; /* ocupa todo el espacio */
+  position: relative; /* relativo para slides absolute */
+  height: 380px; /* alto fijo */
+  border-radius: 12px; /* radio */
+  overflow: hidden; /* recorta imágenes */
+}
+
+/* Slide individual */
+.slide {
+  position: absolute; /* apiladas */
+  inset: 0; /* ocupa todo */
+  opacity: 0; /* oculto por defecto */
+  transition: opacity .7s ease-in-out; /* transición */
+  background-size: cover; /* cubre el área */
+  background-position: center; /* centrado */
+}
+
+/* Slide activo */
+.slide.active {
+  opacity: 1; /* visible */
+}
+
+/* Botones del slider */
+.slider-btn {
+  position: absolute; /* sobre el slider */
+  top: 50%; /* centro vertical */
+  transform: translateY(-50%); /* ajustar vertical */
+  background: rgba(0,0,0,.4); /* fondo semitransparente */
+  color: yellow; /* color blanco */
+  background: #20B2AA;
+  border: none; /* sin borde */
+  width: 40px; /* ancho */
+  height: 40px; /* alto */
+  border-radius: 50%; /* círculo */
+  display: flex; /* flex para icono */
+  align-items: center; /* centrar icono */
+  justify-content: center; /* centrar icono */
+  cursor: pointer; /* pointer */
+  z-index: 20; /* por encima */
+}
+
+/* Boton prev a la izquierda */
+.slider-btn.prev {
+  left: 16px; /* separación izquierda */
+}
+
+/* Boton next a la derecha */
+.slider-btn.next {
+  right: 16px; /* separación derecha */
+}
+
+
+
+
+/* estilos menu y submenus */
+
+/* =============================== */
+/* Barra principal de navegación   */
+/* =============================== */
+/* Barra principal */
+nav.topnav {
+  background: #32CD32;          /* Fondo naranja */
+  display: flex;                /* Usa flexbox para alinear los items */
+  justify-content: flex-start;  /* 🔹 Los coloca juntos a la izquierda (antes space-around los separaba mucho) */
+  align-items: center;          /* Centra los items verticalmente */
+  padding: 8px 15px;            /* 🔹 Espaciado interno de la barra (alto más bajo) */
+  position: relative;           /* Necesario para posicionar el menú hamburguesa y submenús */
+}
+
+/* Cada item del menú */
+.menu-item {
+  position: relative;           /* Necesario para que el submenu se ubique debajo */
+  margin-right: 10px;           /* 🔹 Espacio entre botones (ajusta a tu gusto) */
+}
+
+/* Enlaces principales */
+.menu-item > a {
+  color: #fff;                  /* Texto blanco */
+  text-decoration: none;        /* Quita subrayado */
+  padding: 6px 12px;            /* 🔹 Espacio interno (más compacto que antes) */
+  display: block;               /* Hace que toda el área sea clickeable */
+  font-weight: 600;             /* Texto en negrita */
+  font-size: 15px;              /* 🔹 Texto un poco más pequeño para que no abulte */
+  line-height: 1.2;             /* 🔹 Reduce la altura de línea */
+  border-radius: 4px;           /* Bordes ligeramente redondeados */
+}
+
+/* Hover sobre enlaces */
+.menu-item > a:hover {
+  background: rgba(255, 255, 255, 0.2);  /* Fondo blanco semitransparente */
+  border-radius: 6px;
+}
+
+/* Submenús */
+.submenu {
+  display: none;                /* 🔹 Oculto por defecto */
+  position: absolute;           /* Se posiciona debajo del padre */
+  top: 100%;                    /* Justo debajo del enlace principal */
+  left: 0;
+  background: #fff;
+  min-width: 160px;             /* 🔹 Un poco más compacto */
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Sombra ligera */
+  padding: 0;                   /* Sin padding extra */
+  z-index: 1000;                /* Encima del resto */
+}
+
+/* Enlaces dentro del submenu */
+.submenu a {
+  padding: 6px 12px;            /* 🔹 Más pequeño y compacto */
+  display: block;
+  color: #0000FF;
+  text-decoration: none;
+  font-size: 17px;              /* 🔹 Texto más pequeño */
+}
+
+.submenu a:hover {
+  background: #f2f2f2;          /* Fondo gris claro en hover */
+}
+
+/* Mostrar submenu en hover */
+.menu-item:hover > .submenu {
+  display: block;
+}
+
+
+
+
+
+
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Topbar: fecha y reloj -->
+    <div class="topbar">
+      <div class="fecha" id="fechaTexto">LUNES, 01 ENERO, 2025</div>
+         
+      
+      <div class="reloj-box">
+        <div class="reloj-card">
+          <canvas id="clock"></canvas>
+          <div class="clock-info">
+            <div class="clock-label" id="horaTexto">00:00:00</div>
+            <div class="clock-sub">Hora local</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation (submenus por hover) -->
+<!-- Navigation -->
+<nav class="topnav" aria-label="Navegación principal">
+
+  <!-- Inicio -->
+  <div class="menu-item">
+    <a href="index01.html"><i class="fa fa-home"></i> INICIO</a>
+  </div>
+
+  <!-- Noticias con submenu -->
+  <div class="menu-item has-sub">
+    <a href="#"><i class="fa fa-newspaper"></i> REGISTROS</a>
+    <div class="submenu" aria-hidden="true">
+      <a href="index.html"><i class="fa fa-forward"></i> Registrar Datos</a>
+      <a href="busqueda.html"><i class="fa fa-play-circle"></i> Buscar Datos</a>
+     
+    </div>
+  </div>
+
+</nav>
+
+    <!-- Hero / Slider (con botones prev/next) -->
+    <div class="hero">
+      <div class="slides" id="heroSlides">
+        <div class="slide active" style="background-image:url('tacabamba5.jpg')" aria-hidden="false"></div>
+        <div class="slide" style="background-image:url('tacabamba.jpg')" aria-hidden="true"></div>
+        <div class="slide" style="background-image:url('ayaque.jpg')" aria-hidden="true"></div>
+        
+
+      <!-- Botones visibles sobre el slider -->
+      <button class="slider-btn prev" id="prevSlide" aria-label="Anterior"><i class="fa fa-chevron-left"></i></button>
+      <button class="slider-btn next" id="nextSlide" aria-label="Siguiente"><i class="fa fa-chevron-right"></i></button>
+    </div>
+
+
+
+
+  <!-- Scripts -->
+  <script>
+    
+/* ---------- Fecha textual ---------- */
+// Actualiza el texto de la fecha en el topbar
+function actualizarFecha() {
+  const meses = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SETIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  const dias = ['DOMINGO','LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO'];
+  const d = new Date(); // crea objeto fecha actual
+  const texto = dias[d.getDay()] + ', ' + d.getDate() + ' ' + meses[d.getMonth()] + ', ' + d.getFullYear();
+  // coloca el texto en el elemento con id fechaTexto
+  const el = document.getElementById('fechaTexto');
+  if (el) el.textContent = texto;
+}
+// ejecuta al cargar
+actualizarFecha();
+// actualiza cada minuto (mantener sincronía)
+setInterval(actualizarFecha, 60 * 1000);
+
+
+/* ---------- Reloj analógico (canvas) ---------- */
+// selecciona el canvas por id
+const c = document.getElementById('clock');
+// si no existe el canvas, evitamos errores
+if (c && c.getContext) {
+  const ctx = c.getContext('2d'); // contexto 2D
+  const size = c.width = c.height = 72; // tamaño fijo
+
+  // dibuja el reloj cada segundo
+  function drawClock() {
+    const now = new Date(); // hora actual
+    const sec = now.getSeconds(); // segundos
+    const min = now.getMinutes(); // minutos
+    const hr  = now.getHours() % 12; // horas en formato 12h
+
+    // limpiar canvas
+    ctx.clearRect(0, 0, size, size);
+    ctx.save(); // guardar estado
+    ctx.translate(size / 2, size / 2); // mover origen al centro
+
+    // dibujar círculo fondo
+    ctx.beginPath();
+    ctx.arc(0, 0, size / 2 - 2, 0, Math.PI * 2);
+    ctx.fillStyle = '#f8f8f8';
+    ctx.fill();
+
+    // dibujar marcas de hora
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#333';
+    for (let i = 0; i < 12; i++) {
+      ctx.rotate(Math.PI / 6);
+      ctx.beginPath();
+      ctx.moveTo(size / 2 - 8, 0);
+      ctx.lineTo(size / 2 - 14, 0);
+      ctx.stroke();
+    }
+
+    // dibujar manecilla de hora
+    ctx.setTransform(1, 0, 0, 1, size / 2, size / 2);
+    ctx.rotate(-Math.PI / 2 + (hr + min / 60) * Math.PI / 6);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#222';
+    ctx.beginPath();
+    ctx.moveTo(-6, 0);
+    ctx.lineTo(size / 2 * 0.45, 0);
+    ctx.stroke();
+
+    // dibujar manecilla de minuto
+    ctx.setTransform(1, 0, 0, 1, size / 2, size / 2);
+    ctx.rotate(-Math.PI / 2 + (min + sec / 60) * Math.PI / 30);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#111';
+    ctx.beginPath();
+    ctx.moveTo(-6, 0);
+    ctx.lineTo(size / 2 * 0.6, 0);
+    ctx.stroke();
+
+    // dibujar segundero
+    ctx.setTransform(1, 0, 0, 1, size / 2, size / 2);
+    ctx.rotate(-Math.PI / 2 + sec * Math.PI / 30);
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#e02';
+    ctx.beginPath();
+    ctx.moveTo(-8, 0);
+    ctx.lineTo(size / 2 * 0.66, 0);
+    ctx.stroke();
+
+    ctx.restore(); // restaurar estado
+
+    // actualizar texto digital
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    const horaTexto = document.getElementById('horaTexto');
+    if (horaTexto) horaTexto.textContent = hh + ':' + mm + ':' + ss;
+  }
+
+  // arranca el reloj
+  setInterval(drawClock, 1000);
+  drawClock();
+}
+
+
+/* ---------- Slider hero (autoplay + prev/next) ---------- */
+// selecciona slides y botones
+const slides = document.querySelectorAll('.slide');
+const prevSlideBtn = document.getElementById('prevSlide');
+const nextSlideBtn = document.getElementById('nextSlide');
+
+let slideIndex = 0; // índice actual
+let slideTimer = null; // referencia al timer
+
+// función para mostrar slide por índice
+function showSlide(i) {
+  // asegurar rango válido
+  if (!slides || slides.length === 0) return;
+  slides.forEach((s, idx) => {
+    if (idx === i) {
+      s.classList.add('active');
+      s.setAttribute('aria-hidden', 'false');
+    } else {
+      s.classList.remove('active');
+      s.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
+
+// next slide
+function nextSlide() {
+  if (!slides || slides.length === 0) return;
+  slideIndex = (slideIndex + 1) % slides.length;
+  showSlide(slideIndex);
+}
+
+// prev slide
+function prevSlide() {
+  if (!slides || slides.length === 0) return;
+  slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+  showSlide(slideIndex);
+}
+
+// iniciar autoplay y devolver función para reiniciarlo
+function startAutoplay() {
+  stopAutoplay(); // limpia si ya existía
+  slideTimer = setInterval(nextSlide, 4000); // 4s por slide
+}
+
+// detener autoplay
+function stopAutoplay() {
+  if (slideTimer) {
+    clearInterval(slideTimer);
+    slideTimer = null;
+  }
+}
+
+// enlazar botones con reinicio de timer
+if (prevSlideBtn) {
+  prevSlideBtn.addEventListener('click', () => {
+    prevSlide();
+    startAutoplay(); // reinicia autoplay al usar los botones
+  });
+}
+if (nextSlideBtn) {
+  nextSlideBtn.addEventListener('click', () => {
+    nextSlide();
+    startAutoplay(); // reinicia autoplay al usar los botones
+  });
+}
+
+// arrancar
+showSlide(slideIndex);
+startAutoplay();
+
+
+  </script>
+ 
+</body>
+</html>
